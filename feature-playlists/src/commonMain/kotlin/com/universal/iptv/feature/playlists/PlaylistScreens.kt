@@ -226,9 +226,10 @@ private fun PlaylistRow(
                     Text(progressText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
-            if (playlist.status == "ERROR" && !playlist.statusMessage.isNullOrBlank()) {
+            val statusMessage = playlist.statusMessage
+            if (playlist.status == "ERROR" && !statusMessage.isNullOrBlank()) {
                 Spacer(Modifier.height(6.dp))
-                Text(playlist.statusMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Text(statusMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
             Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {

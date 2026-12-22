@@ -250,9 +250,10 @@ private fun ProgramRow(program: EpgProgramEntity, now: Long) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (!program.description.isNullOrBlank()) {
+                val programDescription = program.description
+                if (!programDescription.isNullOrBlank()) {
                     Text(
-                        program.description,
+                        programDescription,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

@@ -177,9 +177,10 @@ private fun HorizontalHistoryRow(items: List<HistoryEntity>, onClick: (HistoryEn
                     PosterImage(url = h.logoUrl, name = h.title, modifier = Modifier.fillMaxWidth().height(104.dp), shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = 0.dp, bottomEnd = 0.dp))
                     Column(Modifier.padding(8.dp)) {
                         Text(h.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (!h.subtitle.isNullOrBlank()) {
+                        val historySubtitle = h.subtitle
+                        if (!historySubtitle.isNullOrBlank()) {
                             Text(
-                                h.subtitle,
+                                historySubtitle,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -225,9 +226,10 @@ private fun HorizontalChannelRow(items: List<ChannelEntity>, onClick: (ChannelEn
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center
                     )
-                    if (!ch.categoryName.isNullOrBlank()) {
+                    val channelCategory = ch.categoryName
+                    if (!channelCategory.isNullOrBlank()) {
                         Text(
-                            ch.categoryName,
+                            channelCategory,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,

@@ -225,10 +225,11 @@ fun MovieDetailScreen(
                     }
                 }
                 Spacer(Modifier.height(14.dp))
-                if (!current.description.isNullOrBlank()) {
+                val movieDescription = current.description
+                if (!movieDescription.isNullOrBlank()) {
                     Text(current.name, style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(4.dp))
-                    Text(current.description, style = MaterialTheme.typography.bodyMedium)
+                    Text(movieDescription, style = MaterialTheme.typography.bodyMedium)
                 }
                 Spacer(Modifier.height(24.dp))
             }

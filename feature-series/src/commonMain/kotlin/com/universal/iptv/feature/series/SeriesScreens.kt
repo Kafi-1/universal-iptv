@@ -194,10 +194,11 @@ fun SeriesDetailScreen(
                     if (meta.isNotBlank()) {
                         Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (!current.description.isNullOrBlank()) {
+                    val seriesDescription = current.description
+                    if (!seriesDescription.isNullOrBlank()) {
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            current.description,
+                            seriesDescription,
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 4,
                             overflow = TextOverflow.Ellipsis
@@ -271,9 +272,10 @@ fun SeriesDetailScreen(
                                 )
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(ep.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    if (!ep.description.isNullOrBlank()) {
+                                    val episodeDescription = ep.description
+                                    if (!episodeDescription.isNullOrBlank()) {
                                         Text(
-                                            ep.description,
+                                            episodeDescription,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 2,
