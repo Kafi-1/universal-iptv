@@ -84,7 +84,7 @@ fun EpgScreen(
         message = null
         scope.launch {
             runCatching {
-                val xml = graph.http.getText(url.trim(), maxBytes = 64L * 1024 * 1024)
+                val xml = graph.http.getText(url.trim(), maxBytes = 64 * 1024 * 1024)
                 graph.epg.importXml(xml)
             }.onSuccess { n ->
                 message = "Imported $n programs"

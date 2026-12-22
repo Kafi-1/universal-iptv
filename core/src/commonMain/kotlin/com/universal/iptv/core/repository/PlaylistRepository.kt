@@ -489,7 +489,7 @@ class PlaylistRepository(
         val config = configFor(entity) ?: return null
         val explicit = entity.epgUrl?.takeIf { it.isNotBlank() }
         if (explicit != null) {
-            val xml = http.getText(explicit, sourceHeaders(config), maxBytes = 64L * 1024 * 1024)
+            val xml = http.getText(explicit, sourceHeaders(config), maxBytes = 64 * 1024 * 1024)
             if (!xml.contains("<tv", ignoreCase = true)) return null
             return XmltvParser.parse(xml)
         }

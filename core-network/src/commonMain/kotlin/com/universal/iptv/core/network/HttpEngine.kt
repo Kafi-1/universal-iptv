@@ -51,7 +51,7 @@ class HttpEngine(
             headers.forEach { (k, v) -> header(k, v) }
             if (body != null) setBody(body)
         }
-        val text = response.bodyAsText(maxBytes.toLong())
+        val text = response.bodyAsText(limit = maxBytes.toLong())
         if (!response.status.isSuccess()) {
             throw NetError.Http(response.status.value, url, text.take(200).ifBlank { null })
         }
