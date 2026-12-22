@@ -7,9 +7,11 @@ import io.ktor.client.request.header
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
-import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.HttpMethod
 import io.ktor.http.isSuccess
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
 
 expect fun createPlatformHttpClient(config: HttpClientConfig<*>.() -> Unit): HttpClient
 
@@ -51,7 +53,7 @@ class HttpEngine(
             headers.forEach { (k, v) -> header(k, v) }
             if (body != null) setBody(body)
         }
-        val text = response.bodyAsText(limit = maxBytes.toLong())
+        val text = response.bodyAsChannel().readRemaining(maxBytes.toLong()).readByteArray().decodeToString()
         if (!response.status.isSuccess()) {
             throw NetError.Http(response.status.value, url, text.take(200).ifBlank { null })
         }

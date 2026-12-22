@@ -41,7 +41,7 @@ interface PlaylistDao {
 
     @Query(
         "UPDATE playlists SET liveCount = :live, movieCount = :movies, seriesCount = :series, " +
-            "updatedAt = :now, status = :status, statusMessage = :message WHERE id = :id"
+            "updatedAt = :now, status = :status, statusMessage = :statusMessage WHERE id = :id"
     )
     suspend fun updateStats(
         id: Long,
