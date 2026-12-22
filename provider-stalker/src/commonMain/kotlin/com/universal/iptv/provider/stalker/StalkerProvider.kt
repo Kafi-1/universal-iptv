@@ -312,7 +312,7 @@ class StalkerProvider(private val http: HttpEngine) : SourceProvider {
         runCatching {
             val json = parseJson(api(session, "type=itv&action=get_genres")) ?: return@runCatching emptyList()
             val arr = arrayOf(json)
-            (0 until arr.length).mapNotNull { i ->
+            (0 until arr.size).mapNotNull { i ->
                 val g = arr[i] as? JsonObject ?: return@mapNotNull null
                 val id = g.str("id") ?: g.str("category_id") ?: return@mapNotNull null
                 val title = g.str("title") ?: g.str("name") ?: "Uncategorized"
@@ -324,7 +324,7 @@ class StalkerProvider(private val http: HttpEngine) : SourceProvider {
         runCatching {
             val json = parseJson(api(session, "type=${section.type}&action=get_categories")) ?: return@runCatching emptyList()
             val arr = arrayOf(json)
-            (0 until arr.length).mapNotNull { i ->
+            (0 until arr.size).mapNotNull { i ->
                 val g = arr[i] as? JsonObject ?: return@mapNotNull null
                 val id = g.str("id") ?: g.str("category_id") ?: return@mapNotNull null
                 val title = g.str("title") ?: g.str("name") ?: g.str("category_name") ?: "Uncategorized"
