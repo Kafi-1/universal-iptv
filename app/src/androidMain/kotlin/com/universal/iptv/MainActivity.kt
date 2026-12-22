@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.network.ktor3.KtorNetworkFetcherFactory
+import coil3.request.crossfade
 import com.universal.iptv.core.AppGraph
 import com.universal.iptv.core.createAppGraph
 import com.universal.iptv.core.player.PlaybackRequest
