@@ -1,0 +1,81 @@
+name: Build Universal IPTV APK
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          accept-android-sdk-licenses: true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.9
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace --no-daemon
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-iptv-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Stage APK under a stable name
+        run: |
+          mkdir -p release-asset
+          cp "$(ls app/build/outputs/apk/debug/*.apk | head -1)" release-asset/universal-iptv-debug.apk
+          ls -l release-asset/
+
+      - name: Publish to rolling release
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Universal IPTV (latest debug APK)
+          body: |
+            Auto-built from `${{ github.sha }}` ([run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})).
+
+            Milestone 1 — Android (phone, tablet, Android TV, TV box):
+            - Providers: Xtream Codes, M3U/M3U8 (remote + local files), MAC Portal (Stalker), JSON playlists
+            - Media3 ExoPlayer playback with audio/subtitle track picker, speed, aspect ratio, seek, resume, auto-next episode
+            - XMLTV EPG guide with search, live indicator and playlist refresh
+            - Encrypted credential vault (Android Keystore AES/GCM), Room database for local library
+            - Home, Live TV, Movies, Series, EPG, Playlists, Settings screens with dark/light themes
+
+            Direct download (no login needed):
+            https://github.com/${{ github.repository }}/releases/download/apk-latest/universal-iptv-debug.apk
+          files: release-asset/universal-iptv-debug.apk
+          fail_on_unmatched_files: true
+          overwrite_files: true
