@@ -131,6 +131,9 @@ interface SeriesDao {
     @Query("DELETE FROM series WHERE playlistId = :playlistId")
     suspend fun deleteFor(playlistId: Long)
 
+    @Query("DELETE FROM series WHERE playlistId = :playlistId")
+    suspend fun deleteForPlaylist(playlistId: Long)
+
     @Query("SELECT COUNT(*) FROM series WHERE playlistId = :playlistId")
     suspend fun countFor(playlistId: Long): Int
 

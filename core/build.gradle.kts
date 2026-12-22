@@ -21,6 +21,7 @@ kotlin {
             implementation(project(":provider-json"))
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.ktor.client.core)
             implementation(libs.room.runtime)
         }
         commonTest.dependencies {
